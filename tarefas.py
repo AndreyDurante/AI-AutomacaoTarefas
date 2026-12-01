@@ -10,7 +10,7 @@ def listarTarefas():
 
 def criarTarefa(titulo, categoria, prioridade):
     con, cur = conectarBanco()
-    cur.execute(f"""INSERT INTO tarefas (
+    cur.execute("""INSERT INTO tarefas (
     titulo,
     categoria,
     prioridade)
@@ -33,23 +33,23 @@ def atualizarTarefa(id):
     validacao = cur.rowcount
     cur.execute("SELECT * FROM tarefas WHERE id = ?", (id,))
     tarefa = cur.fetchone()
-    con.commit()
     fecharBanco(con)
     if validacao:
         return f"Tarefa atualizada com sucesso {tarefa}"
-    else: return "Nenhuma alteração foi feita"
+    else: return "Tarefa não encontrada"
 
 def excluirTarefa(id):
     con, cur = conectarBanco()
     cur.execute("DELETE from tarefas WHERE id = ?", (id,))
-    con.commit()
     verificacao = cur.rowcount
     fecharBanco(con)
     if verificacao:
         return "Tarefa excluída com sucesso"
-    else: return "Erro na exclusão da tarefa"
+    else: return "Tarefa não encontrada"
 
-
-
+def verificarPendencia(numero):
+    if numero == 0:
+        return "Pendente"
+    else: return "Concluída"
 
 
