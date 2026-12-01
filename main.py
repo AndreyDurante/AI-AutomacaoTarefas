@@ -1,4 +1,4 @@
-from tarefas import listarTarefas, atualizarTarefa, criarTarefa, excluirTarefa, verificarPendencia
+from tarefas import listarTarefas, atualizarTarefa, criarTarefa, excluirTarefa, verificarPendencia, validarCategoria, validarPrioridade, validarTituloUnico, solicitarValor
 
 def menu():
     while True:
@@ -16,9 +16,9 @@ def menu():
             continue
 
         if escolha == 1:
-            titulo = input("Digite o título da tarefa")
-            categoria = input("Digite a categoria da tarefa")
-            prioridade = input("Digite a prioridade da tarefa")
+            titulo = solicitarValor("Digite o título: ", validarTituloUnico)
+            categoria = solicitarValor("Digite a categoria: ", validarCategoria)
+            prioridade = solicitarValor("Digite a prioridade: ", validarPrioridade)
             print(criarTarefa(titulo, categoria, prioridade))
         elif escolha == 2:
             tarefas = listarTarefas()
