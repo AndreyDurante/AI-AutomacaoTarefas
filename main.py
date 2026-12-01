@@ -1,1 +1,5 @@
-tarefa = input("Digite a tarefa que quer adicionar:\n\n" )
+from tarefas import listarTarefas, atualizarTarefa, criarTarefa
+
+tarefas = listarTarefas()
+
+atualizarTarefa(1)
