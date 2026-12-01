@@ -1,4 +1,6 @@
-from tarefas import listarTarefas, atualizarTarefa, criarTarefa, excluirTarefa, verificarPendencia, validarCategoria, validarPrioridade, validarTituloUnico, solicitarValor
+from tarefas import listarTarefas, atualizarTarefa, criarTarefa, excluirTarefa
+from validacoes import solicitarValor, validarTituloUnico, validarCategoria, validarPrioridade, verificarPendencia
+import sqlite3
 
 def menu():
     while True:
@@ -14,6 +16,8 @@ def menu():
         except ValueError:
             print("Digite apenas números")
             continue
+        
+        
 
         if escolha == 1:
             titulo = solicitarValor("Digite o título: ", validarTituloUnico)

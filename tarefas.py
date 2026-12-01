@@ -1,4 +1,6 @@
 from banco import conectarBanco, fecharBanco
+from validacoes import validarCategoria, validarPrioridade, validarTituloUnico
+import sqlite3
 
 def listarTarefas():
     con, cur = conectarBanco()
@@ -9,26 +11,38 @@ def listarTarefas():
     return tarefas
 
 def criarTarefa(titulo, categoria, prioridade):
-    if not titulo.strip() or not categoria.strip() or not prioridade.strip() :
-        return "É necessário adicionar um título"
-    if categoria.lower().strip() not in ["estudos", "trabalhos"]:
-        return "Categoria inválida"
-    if prioridade.lower().strip() not in ["alta", "media", "baixa"]:
-        return "Prioridade inválida"
+    tituloCerto = titulo.strip()
+    valido, mensagem = validarTituloUnico(tituloCerto)
+    if not valido:
+        return mensagem
+    categoriaCerta = categoria.strip().lower()
+    valido, mensagem = validarCategoria(categoriaCerta)
+    if not valido:
+            return mensagem
+    prioridadeCerta = prioridade.strip().lower()
+    valido, mensagem = validarPrioridade(prioridadeCerta)
+    if not valido:
+            return mensagem
+    
     con, cur = conectarBanco()
-    cur.execute("""INSERT INTO tarefas (
-    titulo,
-    categoria,
-    prioridade)
-    VALUES (?, ?, ?)
-    """, (titulo, categoria, prioridade)
-    )
-
-    id_tarefa = cur.lastrowid
-    cur.execute("SELECT * FROM tarefas WHERE id = ?", (id_tarefa,))
-    tarefa = cur.fetchone()
-    con.commit()
-    fecharBanco(con)
+    try:
+        cur.execute("""INSERT INTO tarefas (
+        titulo,
+        categoria,
+        prioridade)
+        VALUES (?, ?, ?)
+        """, (tituloCerto, categoriaCerta, prioridadeCerta)
+        )
+        id_tarefa = cur.lastrowid
+        cur.execute("SELECT * FROM tarefas WHERE id = ?", (id_tarefa,))
+        tarefa = cur.fetchone()
+        con.commit()
+    except sqlite3.IntegrityError:
+        con.rollback()
+        return "Valores duplicados ou inválidos"
+    finally:
+        fecharBanco(con)
+    
     if tarefa:
         return f"Tarefa criada com sucesso {tarefa}"
     else: return "Nenhuma alteração foi feita"
@@ -53,47 +67,3 @@ def excluirTarefa(id):
         return "Tarefa excluída com sucesso"
     else: return "Tarefa não encontrada"
 
-def verificarPendencia(numero):
-    if numero == 0:
-        return "Pendente"
-    else: return "Concluída"
-
-def validarCategoria(categoria):
-    if categoria.lower().strip() not in ["estudos", "trabalhos"]:
-        return False, "Categoria inválida. Use 'estudos' ou 'trabalhos'."
-    return True, ""
-
-def validarTitulo(titulo):
-    if not titulo.strip():
-        return False, "Um título precisa ser preenchido."
-    return True, ""
-
-def validarPrioridade(prioridade):
-    if prioridade.lower().strip() not in ["alta", "media", "baixa"]:
-        return False, "Prioridade inválida. Use 'alta', 'media' ou 'baixa'."
-    return True, ""
-
-def solicitarValor(mensagem, funcaoValidacao):
-    while True:
-        valor = input(mensagem)
-        valido, mensagemErro = funcaoValidacao(valor)
-        if valido:
-            return valor
-        print(mensagemErro)
-
-def verificarExistenciaTarefa(titulo):
-    con, cur = conectarBanco()
-    tarefaAchada = cur.execute("SELECT * from tarefas WHERE titulo = ?", (titulo,))
-    resultado = tarefaAchada.fetchone()
-    fecharBanco(con)
-    return resultado is not None
-
-def validarTituloUnico(titulo):
-    tituloValido, mensagemErro = validarTitulo(titulo)
-    if not tituloValido:
-        return False, mensagemErro
-
-    if verificarExistenciaTarefa(titulo):
-        return False, "Já existe uma tarefa com esse título"
-
-    return True, ""
