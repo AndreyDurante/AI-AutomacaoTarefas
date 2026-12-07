@@ -1,5 +1,6 @@
-from tarefas import listarTarefas, atualizarTarefa, criarTarefa, excluirTarefa
-from validacoes import solicitarValor, validarTituloUnico, validarCategoria, validarPrioridade, verificarPendencia
+from tarefasCRUD import listarTarefas, alternarStatusTarefa, criarTarefa, excluirTarefa, atualizarTarefa
+from validacoes import validarCategoria, validarPrioridade, verificarPendencia, validarID
+from consultas import solicitarValor, verificarExistenciaTarefa, validarTituloUnico
 import sqlite3
 
 def menu():
@@ -9,15 +10,14 @@ def menu():
         print("1. Criar tarefa")
         print("2. Listar tarefas")
         print("3. Concluir/desmarcar tarefa")
-        print("4. Excluir tarefa")
+        print("4. Editar uma tarefa")
+        print("5. Excluir tarefa")
         print("0. Sair")
         try:
             escolha = int(input("Escolha uma opção: "))
         except ValueError:
             print("Digite apenas números")
             continue
-        
-        
 
         if escolha == 1:
             titulo = solicitarValor("Digite o título: ", validarTituloUnico)
@@ -45,29 +45,35 @@ def menu():
                 except ValueError:
                     print("Digite apenas números")
                     continue
-                resultado = atualizarTarefa(id_tarefa)
+                resultado = alternarStatusTarefa(id_tarefa)
                 print(resultado)
                 if resultado == "Tarefa não encontrada":
                     continue
                 break
         elif escolha == 4:
+            id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
+            titulo = solicitarValor("Digite o novo título: ", validarTituloUnico)
+            categoria = solicitarValor("Digite a nova categoria: ", validarCategoria)
+            prioridade = solicitarValor("Digite a nova prioridade: ", validarPrioridade)
+            print(atualizarTarefa(titulo, categoria, prioridade, int(id_procurar)))
+        elif escolha == 5:
             while True:
                 try:
                     id_tarefa = int(input("Digite o ID da tarefa a ser excluído: "))
                 except ValueError:
                     print("Digite apenas números")
                     continue
-                resultado = excluirTarefa(id_tarefa) 
+                resultado = excluirTarefa(id_tarefa)
                 print(resultado)
                 if resultado == "Tarefa não encontrada":
                     continue
                 break
+        elif escolha == 0:
+            print("Obrigado por utilizar nosso sistema!")
+            break
         else:
-            if escolha == 0:
-                print("Obrigado por utilizar nosso sistema!")
-                break
-            else:
-                print("Opção inválida. Tente novamente.")
+            print("Opção inválida. Tente novamente.")
 
 
-menu()
+if __name__ == "__main__":
+    menu()
