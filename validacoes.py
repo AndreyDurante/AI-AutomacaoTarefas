@@ -1,4 +1,5 @@
 from banco import fecharBanco, conectarBanco
+from consultas import verificarExistenciaTarefa
 
 def verificarPendencia(numero):
     if numero == 0:
@@ -30,3 +31,33 @@ def validarID(id_passado):
     if tarefa is None:
         return False, "ID inválido"
     return True, "ID válido"
+
+def validarCampo(campo):
+    camposDisponiveis = ["titulo", "categoria", "prioridade"]
+    if campo not in camposDisponiveis:
+        return False, "Campo inválido, tente: titulo, categoria, prioridade"
+    else: return True, "Campo válido, parabéns"
+
+def validarValor(campo, valor, id_passdo=None):
+    if campo == "titulo":
+        if validarTituloUnico(valor):
+            return True, "Valor válido para título"
+        else: return False, "Valor inválido para título"
+    elif campo == "categoria":
+        if valor in ["estudos", "trabalhos"]:
+            return True, "Valor válido para categoria"
+        else: return False, "Valor inválido para categoria"
+    elif campo == "prioridade":
+        if valor in ["baixa", "media", "alta"]:
+            return True, "Valor válido para prioridade"
+        else: return False, "Valor inválido para prioridade"
+
+def validarTituloUnico(titulo, id_passado=None):
+    tituloValido, mensagemErro = validarTitulo(titulo)
+    if not tituloValido:
+        return False, mensagemErro
+
+    if verificarExistenciaTarefa(titulo, id_passado):
+        return False, "Já existe uma tarefa com esse título"
+
+    return True, ""

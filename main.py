@@ -1,7 +1,6 @@
-from tarefasCRUD import listarTarefas, alternarStatusTarefa, criarTarefa, excluirTarefa, atualizarTarefa
-from validacoes import validarCategoria, validarPrioridade, verificarPendencia, validarID
-from consultas import solicitarValor, verificarExistenciaTarefa, validarTituloUnico
-import sqlite3
+from tarefasCRUD import listarTarefas, alternarStatusTarefa, criarTarefa, excluirTarefa, atualizarTarefa, atualizarCampoTarefa
+from validacoes import validarCategoria, validarPrioridade, verificarPendencia, validarID, validarTituloUnico, validarCampo, validarValor
+from consultas import solicitarValor
 
 def menu():
     while True:
@@ -51,11 +50,33 @@ def menu():
                     continue
                 break
         elif escolha == 4:
-            id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
-            titulo = solicitarValor("Digite o novo título: ", validarTituloUnico)
-            categoria = solicitarValor("Digite a nova categoria: ", validarCategoria)
-            prioridade = solicitarValor("Digite a nova prioridade: ", validarPrioridade)
-            print(atualizarTarefa(titulo, categoria, prioridade, int(id_procurar)))
+            while True:
+                try:
+                    nivelAlteracao = int(input("Digite 1 para alterar todos os campos de uma tarefa, 2 para escolher o campo a ser alterado e 0 para sair: "))
+                except ValueError:
+                    return "Valor digitado inválido"
+                if nivelAlteracao == 1:
+                    id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
+                    titulo = solicitarValor("Digite o novo título: ", validarTituloUnico)
+                    categoria = solicitarValor("Digite a nova categoria: ", validarCategoria)
+                    prioridade = solicitarValor("Digite a nova prioridade: ", validarPrioridade)
+                    print(atualizarTarefa(titulo, categoria, prioridade, int(id_procurar)))
+                elif nivelAlteracao == 2:
+                    id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
+                    campoOperacao = solicitarValor("Digite o campo a ser alterado: ", validarCampo)
+                    valorOperacao = solicitarValor("Digite o novo valor: ", lambda valor: validarCampo(campoOperacao, valorOperacao, id_procurar=None ))
+                    retornoFuncao, mensagemFuncao = atualizarCampoTarefa(campoOperacao, valorOperacao, id_procurar)
+                    if retornoFuncao:
+                        print(mensagemFuncao)
+                    else:
+                        print(f"Erro ao atualizar: {mensagemFuncao}")
+                        continue
+                elif nivelAlteracao == 0:
+                    break
+                else: 
+                    print("Digite um valor válido")
+                    continue
+                break
         elif escolha == 5:
             while True:
                 try:
