@@ -36,9 +36,9 @@ def criarTarefa(titulo, categoria, prioridade):
         return False, "Valores duplicados ou inválidos"
     finally:
         fecharBanco(con)
-
-    return f"Tarefa criada com sucesso {tarefa}" if tarefa else "Nenhuma alteração foi feita"
-
+    if tarefa: return True, f"Tarefa criada com sucesso {tarefa}"
+    else: return  False, "Nenhuma alteração foi feita"
+    
 def alternarStatusTarefa(id_passado):
     con, cur = conectarBanco()
     try:
@@ -53,7 +53,8 @@ def alternarStatusTarefa(id_passado):
         return False, "Erro em atualizar"
     finally:
         fecharBanco(con)
-    return True, f"Tarefa atualizada com sucesso {tarefa}" if validacao else "Tarefa não encontrada"
+    if validacao: return True, f"Tarefa atualizada com sucesso {tarefa}"
+    else: return False, "Tarefa não encontrada"
 
 def atualizarTarefa(titulo, categoria, prioridade, id_procurar):
     valido, mensagem = validarID(id_procurar)
@@ -86,8 +87,8 @@ def atualizarTarefa(titulo, categoria, prioridade, id_procurar):
         return False, "Valores duplicados ou inválidos"
     finally:
         fecharBanco(con)
-
-    return True, f"Tarefa alterada com sucesso {tarefa}" if validacao else "Nenhuma alteração foi feita"
+    if validacao: return True, f"Tarefa alterada com sucesso {tarefa}"
+    else: return False, "Nenhuma alteração foi feita"
 
 def atualizarCampoTarefa(campo, valor, id_procurar):
     valido, mensagem = validarID(id_procurar)
@@ -131,6 +132,7 @@ def excluirTarefa(id):
         return False, "Erro"
     finally:
         fecharBanco(con)
-    return True, "Tarefa excluída com sucesso" if verificacao else "Tarefa não encontrada"
+    if verificacao: return True, "Tarefa excluída com sucesso" 
+    else: return False, "Tarefa não encontrada"
 
 

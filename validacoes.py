@@ -38,19 +38,13 @@ def validarCampo(campo):
         return False, "Campo inválido, tente: titulo, categoria, prioridade"
     else: return True, "Campo válido, parabéns"
 
-def validarValor(campo, valor, id_passdo=None):
+def validarValor(campo, valor, id_passado=None):
     if campo == "titulo":
-        if validarTituloUnico(valor):
-            return True, "Valor válido para título"
-        else: return False, "Valor inválido para título"
+        return validarTituloUnico(valor, id_passado)
     elif campo == "categoria":
-        if valor in ["estudos", "trabalhos"]:
-            return True, "Valor válido para categoria"
-        else: return False, "Valor inválido para categoria"
+        return validarCategoria(valor)
     elif campo == "prioridade":
-        if valor in ["baixa", "media", "alta"]:
-            return True, "Valor válido para prioridade"
-        else: return False, "Valor inválido para prioridade"
+        return validarPrioridade(valor)
 
 def validarTituloUnico(titulo, id_passado=None):
     tituloValido, mensagemErro = validarTitulo(titulo)

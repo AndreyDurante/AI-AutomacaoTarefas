@@ -22,7 +22,8 @@ def menu():
             titulo = solicitarValor("Digite o título: ", validarTituloUnico)
             categoria = solicitarValor("Digite a categoria: ", validarCategoria)
             prioridade = solicitarValor("Digite a prioridade: ", validarPrioridade)
-            print(criarTarefa(titulo, categoria, prioridade))
+            retornoFuncao, mensagemFuncao = (criarTarefa(titulo, categoria, prioridade))
+            print(mensagemFuncao)
         elif escolha == 2:
             tarefas = listarTarefas()
             print("\n")
@@ -44,9 +45,9 @@ def menu():
                 except ValueError:
                     print("Digite apenas números")
                     continue
-                resultado = alternarStatusTarefa(id_tarefa)
-                print(resultado)
-                if resultado == "Tarefa não encontrada":
+                retornoFuncao, mensagemFuncao = alternarStatusTarefa(id_tarefa)
+                print(mensagemFuncao)
+                if not retornoFuncao:
                     continue
                 break
         elif escolha == 4:
@@ -57,14 +58,15 @@ def menu():
                     return "Valor digitado inválido"
                 if nivelAlteracao == 1:
                     id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
-                    titulo = solicitarValor("Digite o novo título: ", validarTituloUnico)
+                    titulo = solicitarValor("Digite o novo título: ", lambda tituloVerificado: validarTituloUnico(tituloVerificado, id_procurar))
                     categoria = solicitarValor("Digite a nova categoria: ", validarCategoria)
                     prioridade = solicitarValor("Digite a nova prioridade: ", validarPrioridade)
-                    print(atualizarTarefa(titulo, categoria, prioridade, int(id_procurar)))
+                    retornoFuncao, mensagemFuncao = (atualizarTarefa(titulo, categoria, prioridade, int(id_procurar)))
+                    print(mensagemFuncao)
                 elif nivelAlteracao == 2:
                     id_procurar = solicitarValor("Digite o ID da tarefa a ser alterada: ", validarID)
                     campoOperacao = solicitarValor("Digite o campo a ser alterado: ", validarCampo)
-                    valorOperacao = solicitarValor("Digite o novo valor: ", lambda valor: validarCampo(campoOperacao, valorOperacao, id_procurar=None ))
+                    valorOperacao = solicitarValor("Digite o novo valor: ", lambda valor: validarValor(campoOperacao, valor, id_procurar))
                     retornoFuncao, mensagemFuncao = atualizarCampoTarefa(campoOperacao, valorOperacao, id_procurar)
                     if retornoFuncao:
                         print(mensagemFuncao)
@@ -84,9 +86,9 @@ def menu():
                 except ValueError:
                     print("Digite apenas números")
                     continue
-                resultado = excluirTarefa(id_tarefa)
-                print(resultado)
-                if resultado == "Tarefa não encontrada":
+                retornoFuncao, mensagemFuncao = excluirTarefa(id_tarefa)
+                print(mensagemFuncao)
+                if not retornoFuncao:
                     continue
                 break
         elif escolha == 0:
