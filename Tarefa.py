@@ -1,4 +1,6 @@
-class Tarefa:
+from abc import ABC, abstractmethod
+
+class Tarefa(ABC):
     def __init__(self, titulo, categoria, prioridade):
         self.titulo = titulo
         self.categoria = categoria
@@ -36,7 +38,7 @@ class Tarefa:
         if not tituloNovo.strip():
             raise ValueError("Título inválido")
         self._titulo = tituloNovo.strip()
-
+    
     def alternarStatus(self):
         self.concluida = not self.concluida
 
@@ -48,8 +50,16 @@ class Tarefa:
         Concluída: {self.concluida}
         """
 
+    @abstractmethod
     def exibirTipo(self):
-        return "Tarefa relacionada as tarefas genéricas"
+        pass
+
+class Prioridade:
+    def __init__(self, nome):
+        self._nome = nome
+
+    def exibirPrioridade(self):
+        return self._nome
     
 class TarefaTrabalho(Tarefa):
     def __init__(self, titulo, prioridade, projeto):
