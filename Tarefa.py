@@ -1,0 +1,68 @@
+class Tarefa:
+    def __init__(self, titulo, categoria, prioridade):
+        self.titulo = titulo
+        self.categoria = categoria
+        self.prioridade = prioridade
+        self.concluida = False
+
+    @property
+    def prioridade(self):
+        return self._prioridade
+
+    @prioridade.setter
+    def prioridade(self, prioridadeNova):
+        prioridadeNova = prioridadeNova.strip().lower()
+        if prioridadeNova not in ["baixa", "media", "alta"]:
+            raise ValueError("Prioridade inválida")
+        self._prioridade = prioridadeNova
+    
+    @property
+    def categoria(self):
+        return self._categoria
+
+    @categoria.setter
+    def categoria(self, categoriaNova):
+        categoriaNova = categoriaNova.strip().lower()
+        if categoriaNova not in ["estudos", "trabalhos"]:
+            raise ValueError("Categoria inválida")
+        self._categoria = categoriaNova
+
+    @property
+    def titulo(self):
+        return self._titulo
+
+    @titulo.setter
+    def titulo(self, tituloNovo):
+        if not tituloNovo.strip():
+            raise ValueError("Título inválido")
+        self._titulo = tituloNovo.strip()
+
+    def alternarStatus(self):
+        self.concluida = not self.concluida
+
+    def exibirInformacoes(self):
+        return f"""
+        Título: {self.titulo}
+        Categoria: {self.categoria}
+        Prioridade: {self.prioridade}
+        Concluída: {self.concluida}
+        """
+
+    def exibirTipo(self):
+        return "Tarefa relacionada as tarefas genéricas"
+    
+class TarefaTrabalho(Tarefa):
+    def __init__(self, titulo, prioridade, projeto):
+        super().__init__(titulo, "trabalhos", prioridade)
+        self._projeto = projeto
+
+    def exibirTipo(self):
+        return "Tarefa relacionada ao trabalho"
+
+class TarefaEstudo(Tarefa):
+    def __init__(self, titulo, prioridade, materia):
+        super().__init__(titulo, "estudos", prioridade)
+        self._materia = materia
+
+    def exibirTipo(self):
+        return "Tarefa relacionada aos estudos"
