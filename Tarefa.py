@@ -58,6 +58,17 @@ class Prioridade:
     def __init__(self, nome):
         self._nome = nome
 
+    def __str__(self):
+        return f"Prioridade: {self._nome}"
+
+    def __repr__(self):
+        return f"Prioridade: ('{self._nome}')"
+
+    def __eq__(self, value):
+        if not isinstance(value, Prioridade):
+            return False
+        return self._nome == value._nome
+
     def exibirPrioridade(self):
         return self._nome
     
@@ -76,3 +87,30 @@ class TarefaEstudo(Tarefa):
 
     def exibirTipo(self):
         return "Tarefa relacionada aos estudos"
+
+class TarefaComPrioridade:
+    def __init__(self, titulo, prioridade):
+        self._titulo = titulo
+        self.prioridade = prioridade
+
+    
+
+    @property
+    def prioridade(self):
+        return self._prioridade
+
+    @prioridade.setter
+    def prioridade(self, prioridadeNova):
+        if not isinstance(prioridadeNova, Prioridade):
+            raise ValueError("Prioridade precisa ser um objeto")
+        self._prioridade = prioridadeNova
+
+    def exibirInformacoes(self):
+        return f"Título da tarefa: {self._titulo} e a sua prioridade: {self._prioridade.exibirPrioridade()}"
+
+class ListaTarefas:
+    def __init__(self, tarefas):
+        self.tarefas = tarefas
+
+    def __len__(self):
+        return len(self.tarefas)

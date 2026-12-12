@@ -1,4 +1,4 @@
-from Tarefa import Tarefa, TarefaEstudo, TarefaTrabalho, Prioridade
+from Tarefa import Tarefa, TarefaEstudo, TarefaTrabalho, Prioridade, TarefaComPrioridade, ListaTarefas
 
 # tarefas = [
 #     Tarefa("Organizar rotina", "estudos", "baixa"),
@@ -7,11 +7,12 @@ from Tarefa import Tarefa, TarefaEstudo, TarefaTrabalho, Prioridade
 #     TarefaTrabalho("Desenvolver API", "alta", "API de filmes")
 # ]
 
-# for tarefa in tarefas:
-#     print(tarefa.exibirTipo())
+prioridade1 = Prioridade("alta")
+prioridade2 = Prioridade("alta")
+prioridade3 = Prioridade("baixa")
 
-prioridadeAlta = Prioridade("alta")
+# print(prioridade1 == prioridade3)
 
-tarefa = Tarefa("Titulo1", "Estudos", prioridadeAlta)
+lista = ListaTarefas(["Estudar Python", "Estudar SQL"])
 
-
+print(len(lista))
