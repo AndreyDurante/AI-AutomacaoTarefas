@@ -1,3 +1,4 @@
+from functools import wraps
 from abc import ABC, abstractmethod
 
 class Tarefa(ABC):
@@ -153,7 +154,7 @@ class IteradorTarefas:
     def __init__(self, tarefas):
         self.tarefas = tarefas
         self.indice = 0
-        
+
     def __iter__(self):
         return iter(self.tarefas)
 
@@ -163,3 +164,36 @@ class IteradorTarefas:
         tarefa = self.tarefas[self.indice]
         self.indice += 1
         return tarefa
+
+def meu_decorator(funcao):
+    @wraps(funcao)
+    def wrapper(*args, **kwargs):
+        print("Inicializando função")
+        resultado = funcao(*args, **kwargs)
+        print("Terminando função")
+        return resultado
+    return wrapper
+
+@meu_decorator
+def estudar(linguagem, horas):
+    return f"Estudando {linguagem} por {horas} horas"
+
+def decorator_repetir(repeticoes):
+    def decorator(funcao):
+        @wraps(funcao)
+        def wrapper(*args, **kwargs):
+            if repeticoes < 1:
+                raise ValueError("A quantidade de repetições deve ser maior que zero")
+            print("Inicializando função")
+            for i in range(repeticoes):
+                resultado = funcao(*args, **kwargs)
+            print("Terminando função")
+            return resultado
+        return wrapper
+    return decorator
+
+@decorator_repetir(3)
+def estudar():
+    print("Teste")
+
+print(estudar())
